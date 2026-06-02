@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hangman — The Word Game</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════ SCREEN: AUTH ═══════════════════ -->
+  <div id="screen-auth" class="screen active">
+    <div class="auth-bg">
+      <div class="noise"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="auth-container">
+      <div class="brand">
+        <span class="brand-h">H</span>
+        <span class="gallows-mini">
+          <svg viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="75" x2="50" y2="75" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="75" x2="20" y2="5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="5" x2="40" y2="5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <line x1="40" y1="5" x2="40" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="26" r="8" stroke="currentColor" stroke-width="2.5"/>
+          </svg>
+        </span>
+        <span class="brand-rest">ANGMAN</span>
+      </div>
+      <p class="brand-tagline">The classic word game, reimagined.</p>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login -->
+      <div id="tab-login" class="auth-form active">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="enter your name" autocomplete="off" />
+        </div>
+        <button class="btn-primary" id="btn-login">Enter the Game</button>
+        <p class="guest-link">or <a href="#" id="btn-guest">play as guest</a></p>
+      </div>
+
+      <!-- Register -->
+      <div id="tab-register" class="auth-form">
+        <div class="input-group">
+          <label>Choose Username</label>
+          <input type="text" id="reg-username" placeholder="pick a cool name" autocomplete="off" />
+        </div>
+        <button class="btn-primary" id="btn-register">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN: MENU ═══════════════════ -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-bg"><div class="noise"></div></div>
+    <nav class="top-bar">
+      <div class="player-badge">
+        <span class="player-icon">⬡</span>
+        <span id="menu-player-name">Player</span>
+      </div>
+      <div class="player-score-badge">
+        <span>🏆</span>
+        <span id="menu-player-score">0</span> pts
+      </div>
+    </nav>
+
+    <div class="menu-container">
+      <h1 class="menu-title">HANGMAN</h1>
+      <p class="menu-sub">Choose your challenge</p>
+
+      <div class="menu-cards">
+        <button class="menu-card" id="btn-new-game">
+          <span class="card-icon">⚔</span>
+          <span class="card-label">New Game</span>
+          <span class="card-desc">Start a fresh challenge</span>
+        </button>
+        <button class="menu-card" id="btn-leaderboard">
+          <span class="card-icon">📊</span>
+          <span class="card-label">Leaderboard</span>
+          <span class="card-desc">Top players worldwide</span>
+        </button>
+        <button class="menu-card" id="btn-stats">
+          <span class="card-icon">📈</span>
+          <span class="card-label">My Stats</span>
+          <span class="card-desc">Your history & progress</span>
+        </button>
+        <button class="menu-card" id="btn-logout">
+          <span class="card-icon">↩</span>
+          <span class="card-label">Logout</span>
+          <span class="card-desc">Switch player</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN: SETUP ═══════════════════ -->
+  <div id="screen-setup" class="screen">
+    <div class="setup-bg"><div class="noise"></div></div>
+    <div class="setup-container">
+      <button class="btn-back" id="setup-back">← Back</button>
+      <h2 class="setup-title">Game Setup</h2>
+
+      <div class="setup-section">
+        <h3>Select Category</h3>
+        <div class="category-grid" id="category-grid">
+          <!-- injected by JS -->
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <h3>Select Difficulty</h3>
+        <div class="difficulty-row" id="difficulty-row">
+          <button class="diff-btn" data-diff="easy">
+            <span class="diff-icon">🟢</span>
+            <span class="diff-name">Easy</span>
+            <span class="diff-info">8 lives · short words</span>
+          </button>
+          <button class="diff-btn active" data-diff="medium">
+            <span class="diff-icon">🟡</span>
+            <span class="diff-name">Medium</span>
+            <span class="diff-info">6 lives · medium words</span>
+          </button>
+          <button class="diff-btn" data-diff="hard">
+            <span class="diff-icon">🔴</span>
+            <span class="diff-name">Hard</span>
+            <span class="diff-info">4 lives · long words</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-start-game">Start Game →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN: GAME ═══════════════════ -->
+  <div id="screen-game" class="screen">
+    <div class="game-bg"><div class="noise"></div></div>
+
+    <!-- Top HUD -->
+    <div class="game-hud">
+      <div class="hud-left">
+        <button class="btn-icon" id="game-menu-btn" title="Menu">☰</button>
+        <div class="hud-info">
+          <span id="hud-category" class="hud-tag">Category</span>
+          <span id="hud-difficulty" class="hud-tag">Medium</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="score-display">
+          <span class="score-label">Score</span>
+          <span id="hud-score">0</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="lives-display">
+          <span id="hud-lives-icons"></span>
+        </div>
+        <button class="btn-icon hint-btn" id="btn-hint" title="Hint (-20pts)">💡</button>
+      </div>
+    </div>
+
+    <!-- Main game area -->
+    <div class="game-main">
+      <!-- Gallows -->
+      <div class="gallows-area">
+        <svg id="hangman-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Gallows structure (always shown) -->
+          <line x1="20" y1="230" x2="180" y2="230" stroke="var(--gallows)" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="230" x2="60" y2="20" stroke="var(--gallows)" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="20" x2="130" y2="20" stroke="var(--gallows)" stroke-width="5" stroke-linecap="round"/>
+          <line x1="130" y1="20" x2="130" y2="45" stroke="var(--gallows)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="60" y1="55" x2="90" y2="20" stroke="var(--gallows)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Man parts - hidden by default -->
+          <circle id="part-head" cx="130" cy="62" r="17" stroke="var(--man)" stroke-width="3" class="man-part"/>
+          <line id="part-body" x1="130" y1="79" x2="130" y2="140" stroke="var(--man)" stroke-width="3" stroke-linecap="round" class="man-part"/>
+          <line id="part-arm-l" x1="130" y1="95" x2="105" y2="120" stroke="var(--man)" stroke-width="3" stroke-linecap="round" class="man-part"/>
+          <line id="part-arm-r" x1="130" y1="95" x2="155" y2="120" stroke="var(--man)" stroke-width="3" stroke-linecap="round" class="man-part"/>
+          <line id="part-leg-l" x1="130" y1="140" x2="108" y2="175" stroke="var(--man)" stroke-width="3" stroke-linecap="round" class="man-part"/>
+          <line id="part-leg-r" x1="130" y1="140" x2="152" y2="175" stroke="var(--man)" stroke-width="3" stroke-linecap="round" class="man-part"/>
+          <!-- Eyes (appear on death) -->
+          <text id="part-eyes" x="122" y="66" font-size="14" class="man-part death-eyes">✕ ✕</text>
+        </svg>
+        <div id="hint-box" class="hint-box hidden">
+          <span class="hint-label">💡 Hint</span>
+          <p id="hint-text"></p>
+        </div>
+      </div>
+
+      <!-- Word & keyboard -->
+      <div class="word-area">
+        <div id="word-display" class="word-display"></div>
+        <div id="wrong-letters" class="wrong-letters"></div>
+        <div id="keyboard" class="keyboard"></div>
+        <div id="timer-bar-wrap" class="timer-bar-wrap hidden">
+          <div id="timer-bar" class="timer-bar"></div>
+          <span id="timer-label">0s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN: RESULT ═══════════════════ -->
+  <div id="screen-result" class="screen">
+    <div class="result-bg"><div class="noise"></div><div id="confetti-container"></div></div>
+    <div class="result-container">
+      <div class="result-icon" id="result-icon">🎉</div>
+      <h2 class="result-title" id="result-title">CONGRATULATIONS!</h2>
+      <p class="result-word">The word was: <strong id="result-word-val">—</strong></p>
+      <div class="result-score-box">
+        <div class="rs-item"><span>Round Score</span><strong id="res-round-score">0</strong></div>
+        <div class="rs-item"><span>Total Score</span><strong id="res-total-score">0</strong></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-primary" id="btn-play-again">Play Again</button>
+        <button class="btn-secondary" id="btn-result-menu">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN: LEADERBOARD ═══════════════════ -->
+  <div id="screen-leaderboard" class="screen">
+    <div class="lb-bg"><div class="noise"></div></div>
+    <div class="lb-container">
+      <button class="btn-back" id="lb-back">← Back</button>
+      <h2 class="lb-title">🏆 Leaderboard</h2>
+      <div id="leaderboard-list" class="leaderboard-list"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN: STATS ═══════════════════ -->
+  <div id="screen-stats" class="screen">
+    <div class="stats-bg"><div class="noise"></div></div>
+    <div class="stats-container">
+      <button class="btn-back" id="stats-back">← Back</button>
+      <h2 class="stats-title">📈 My Stats</h2>
+      <div class="stats-grid" id="stats-grid"></div>
+      <h3 class="history-title">Game History</h3>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/words.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
